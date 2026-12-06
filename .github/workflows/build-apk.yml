@@ -28,9 +28,10 @@ jobs:
 
       - name: Gerar pasta android se não existir
         run: |
-          if [ ! -d "android/gradlew" ]; then
+          if [ ! -f "android/gradlew" ]; then
             npx expo prebuild --platform android --no-install
           fi
+          sed -i 's/gradle-9\.[0-9.]*-bin\.zip/gradle-8.10.2-bin.zip/g' android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Dar permissão ao Gradle
         run: chmod +x android/gradlew

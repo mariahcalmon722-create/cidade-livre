@@ -15,16 +15,22 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Configurar Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Instalar dependências
         run: npm install
+
+      - name: Gerar pasta android se não existir
+        run: |
+          if [ ! -d "android/gradlew" ]; then
+            npx expo prebuild --platform android --no-install
+          fi
 
       - name: Dar permissão ao Gradle
         run: chmod +x android/gradlew

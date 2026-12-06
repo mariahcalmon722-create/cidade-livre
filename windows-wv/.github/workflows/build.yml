@@ -1,0 +1,43 @@
+name: Gerar Cidade Livre para Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Montar o jogo (mesmo código do Android)
+        shell: pwsh
+        run: |
+          npx --yes create-expo-app@latest webapp --template blank --no-install --yes
+          Set-Location webapp
+          Remove-Item -Recurse -Force src, app, App.tsx, App.js, index.js, index.ts, index.tsx -ErrorAction SilentlyContinue
+          Copy-Item ../jogo/App.js, ../jogo/index.js .
+          Copy-Item -Recurse ../jogo/game ./game
+          node ../tools/prep.js
+          npm install
+          npx expo install expo-audio expo-asset expo-file-system expo-speech expo-status-bar react-dom react-native-web @expo/metro-runtime
+          npx expo export --platform web
+          New-Item -ItemType Directory -Force ../CidadeLivre/site | Out-Null
+          Copy-Item -Recurse -Force dist/* ../CidadeLivre/site/
+      - name: Publicar o programa .NET
+        run: dotnet publish CidadeLivre/CidadeLivre.csproj -c Release -r win-x64 -o out
+      - name: Copiar instaladores
+        shell: pwsh
+        run: |
+          Copy-Item "Instalar Cidade Livre.bat" out/
+          Copy-Item "Desinstalar Cidade Livre.bat" out/
+          Copy-Item "LEIA-ME.txt" out/
+          Copy-Item "CREDITOS-SONS-DE-PASSOS.txt" out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cidade-livre-windows
+          path: out

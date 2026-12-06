@@ -1,0 +1,25 @@
+CIDADE LIVRE para Windows
+
+COMO JOGAR
+1. Extraia o ZIP inteiro (botão direito, Extrair tudo).
+2. Dê dois cliques em "Instalar Cidade Livre.bat". Ele instala o aplicativo no seu usuário, cria o atalho "Cidade Livre" na Área de Trabalho e no Menu Iniciar, e abre o jogo.
+3. Nas próximas vezes, abra pelo atalho. O jogo abre em janela própria.
+Para remover: "Desinstalar Cidade Livre.bat" (fica na pasta extraída). O progresso salvo é mantido.
+Se o Windows mostrar "O Windows protegeu o computador", toque em "Mais informações" e depois em "Executar assim mesmo": o aplicativo não é assinado, e roda só neste computador, sem internet.
+
+TECLADO
+Setas ou W A S D: andar (ou dirigir no carro: cima acelera, baixo freia/ré, esquerda e direita viram)
+Shift: correr (segure)
+Espaço: pular (no carro: frear)
+E: entrar e sair de carros e lugares
+F: socar
+Ctrl: atirar
+C: andar furtivo (liga e desliga)
+V: caminhada lenta (liga e desliga)
+Tab e Enter: navegar e acionar os botões da tela, inclusive com leitor de tela (NVDA, Narrador)
+O mouse também funciona nos botões da tela.
+
+SALVAMENTO
+Contas e progresso ficam salvos neste computador, na pasta de dados do aplicativo. O progresso do celular não é compartilhado com o computador.
+
+SONS: créditos em CREDITOS-SONS-DE-PASSOS.txt

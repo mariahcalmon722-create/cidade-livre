@@ -31,14 +31,14 @@ jobs:
           if [ ! -f "android/gradlew" ]; then
             npx expo prebuild --platform android --no-install
           fi
-          sed -i 's/gradle-9\.[0-9.]*-bin\.zip/gradle-8.10.2-bin.zip/g' android/gradle/wrapper/gradle-wrapper.properties
+          sed -i 's/gradle-[0-9.]*-bin\.zip/gradle-8.13-bin.zip/g' android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Dar permissão ao Gradle
         run: chmod +x android/gradlew
 
       - name: Compilar APK
         working-directory: android
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleRelease --stacktrace
 
       - name: Disponibilizar APK para download
         uses: actions/upload-artifact@v4
